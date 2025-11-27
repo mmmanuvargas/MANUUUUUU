@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOMANU - Guía de Biología 2025 • Emmanuel Vargas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {--p:#2ecc71;--d:#27ae60;--a:#3498db;--g:#95a5a6;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#e8f5e8,#d0f0d0);color:#333;min-height:100vh;transition:all .4s;}
+        body.dark{background:#0f2b0f;color:#e0f7e0;}
+        header{background:var(--p);color:white;text-align:center;padding:70px 20px;box-shadow:0 10px 30px rgba(0,0,0,.2);}
+        header h1{font-size:5em;text-shadow:4px 4px 12px rgba(0,0,0,.4);}
+        .motivacion{background:linear-gradient(45deg,#ff6b6b,#feca57);color:white;padding:30px;text-align:center;font-size:1.5em;font-weight:bold;margin:20px auto;max-width:900px;border-radius:20px;}
+        .search-bar{max-width:900px;margin:30px auto;position:relative;padding:0 20px;}
+        .search-bar input{width:100%;padding:20px 70px 20px 60px;font-size:1.3em;border:none;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.2);outline:none;}
+        .search-bar i{position:absolute;left:45px;top:50%;transform:translateY(-50%);font-size:1.6em;color:var(--d);}
+        nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:40px;}
+        nav button{background:white;color:var(--p);border:4px solid var(--p);padding:18px 35px;border-radius:50px;font-weight:bold;font-size:1.2em;cursor:pointer;transition:all .3s;}
+        nav button:hover{background:var(--p);color:white;transform:translateY(-8px) scale(1.05);}
+        .container{max-width:1300px;margin:0 auto;padding:30px;display:flex;gap:40px;}
+        .sidebar{flex:1;background:rgba(255,255,255,.95);border-radius:25px;padding:30px;box-shadow:0 15px 40px rgba(0,0,0,.15);position:sticky;top:20px;}
+        .sidebar h3{text-align:center;color:var(--p);font-size:1.8em;margin-bottom:25px;}
+        .topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px;}
+        .topic-btn{background:linear-gradient(45deg,var(--p),var(--d));color:white;border:none;border-radius:20px;padding:20px;cursor:pointer;text-align:center;font-weight:bold;transition:all .4s;}
+        .topic-btn:hover{transform:translateY(-10px) scale(1.1);box-shadow:0 15px 30px rgba(46,204,113,.5);}
+        .topic-btn i{font-size:2.2em;display:block;margin-bottom:10px;}
+        main{flex:3;}
+        .card{background:white;border-radius:30px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.15);margin-bottom:30px;transition:all .4s;}
+        .card:hover{transform:translateY(-12px);}
+        .card-header{background:linear-gradient(45deg,var(--p),var(--d));color:white;padding:25px;font-size:1.8em;text-align:center;}
+        .card-body{padding:30px;}
+        .resumen{font-size:1.2em;line-height:1.8;margin-bottom:25px;color:#444;}
+        textarea{width:100%;height:120px;padding:18px;border:3px solid #ddd;border-radius:20px;font-family:inherit;margin:20px 0;font-size:1.1em;resize:vertical;}
+        .btn{padding:15px 30px;border:none;border-radius:50px;cursor:pointer;font-weight:bold;font-size:1.1em;transition:all .3s;margin:5px;}
+        .btn-primary{background:var(--p);color:white;}
+        .btn-secondary{background:var(--a);color:white;}
+        .btn:hover{transform:scale(1.08);}
+        .autor{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:50px;border-radius:30px;margin:50px auto;max-width:1000px;text-align:center;}
+        .autor img{width:200px;height:200px;border-radius:50%;border:10px solid white;object-fit:cover;}
+        .quiz-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);display:none;justify-content:center;align-items:center;z-index:1000;}
+        .quiz-box{background:white;border-radius:30px;width:92%;max-width:700px;padding:40px;text-align:center;}
+        .quiz-options button{width:100%;padding:20px;margin:12px 0;font-size:1.3em;border:3px solid var(--p);background:white;border-radius:20px;cursor:pointer;transition:all .3s;}
+        .quiz-options button:hover{background:var(--p);color:white;}
+        footer{text-align:center;padding:50px;background:var(--d);color:white;font-size:1.2em;}
+        @media(max-width:768px){.container{flex-direction:column;}header h1{font-size:3.5em;}}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BIOMANU</h1>
+    <p>Guía completa de Biología • 1° a 5° Secundaria • Creada por Emmanuel Vargas</p>
+</header>
+
+<div class="motivacion">
+    "¡Tú puedes con todo! Yo tengo 17 años y estoy en 5°... si yo pude crear esto, ¡TÚ PUEDES DOMINAR BIOLOGÍA!"
+</div>
+
+<div class="search-bar">
+    <i class="fas fa-search"></i>
+    <input type="text" id="buscador" placeholder="Busca un tema o escribe 1, 2, 3, 4 o 5 para ir al año...">
+</div>
+
+<nav>
+    <button onclick="mostrar('inicio')">Inicio</button>
+    <button onclick="mostrar('1')">1° Año</button>
+    <button onclick="mostrar('2')">2° Año</button>
+    <button onclick="mostrar('3')">3° Año</button>
+    <button onclick="mostrar('4')">4° Año</button>
+    <button onclick="mostrar('5')">5° Año</button>
+    <button onclick="document.body.classList.toggle('dark')">Modo Oscuro</button>
+</nav>
+
+<div class="container">
+    <aside class="sidebar">
+        <h3>Temas Rápidos</h3>
+        <div class="topic-grid" id="temasRapidos"></div>
+    </aside>
+
+    <main id="contenido"></main>
+</div>
+
+<div class="autor">
+    <img src="https://scontent.ftcq3-1.fna.fbcdn.net/v/t39.30808-6/475844324_1326337375226598_9118409904002799282_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=EAkwkMCqo70Q7kNvwHOMP2e&_nc_oc=Adkelm53T59N_5tAS2DjgmWPtah57uSOPumKs7rswpjZ8zuq3ZIJdaG5PSpPHccJfFpuscdNP6QtXBVhb5oOzima&_nc_zt=23&_nc_ht=scontent.ftcq3-1.fna&_nc_gid=HkJtiPh9MJRQIJ1Ir7hXFQ&oh=00_Afj7XMMtI-5Wj4pIwfOevzTdMyGfi-tANivsv6yScI07Mw&oe=692D8E21" alt="Emmanuel Vargas">
+    <h2>Emmanuel Vargas</h2>
+    <p>17 años • 5° año de secundaria • Creador de BIOMANU</p>
+    <p>"La Biología no es difícil... ¡solo necesita un amigo que te la explique como alumno!"</p>
+</div>
+
+<div class="quiz-modal" id="quizModal">
+    <div class="quiz-box">
+        <h2 id="quizTitulo"></h2>
+        <div id="quizPregunta"></div>
+        <div class="quiz-options" id="quizOpciones"></div>
+        <p id="quizResultado" style="font-size:1.6em;margin:30px 0;font-weight:bold;"></p>
+        <button class="btn btn-primary" onclick="cerrarQuiz()">Cerrar</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 BIOMANU • Creado con pasión por Emmanuel Vargas • ¡Tú puedes con todo!</p>
+</footer>
+
+<script>
+// === DATOS COMPLETOS Y CORREGIDOS (TODOS LOS QUIZZES FUNCIONAN) ===
+const datos = {
+    '1': [
+        {tema:"La célula",icon:"fa-microscope",resumen:"Unidad básica de la vida. Células procariotas (sin núcleo) y eucariotas (con orgánulos).",
+         preguntas:["¿Qué orgánulo produce energía?","¿Las bacterias tienen núcleo definido?","¿Dónde se fabrican las proteínas?","¿Qué separa la célula del exterior?","¿Qué contiene el ADN?"],
+         opciones:[["Mitocondria","Núcleo","Ribosoma","Lisosoma"],["No","Sí","Solo algunas","Depende"],["Ribosomas","Mitocondria","Lisosomas","Núcleo"],["Membrana plasmática","Pared celular","Citoplasma","Vacuola"],["Núcleo","Citoplasma","Mitocondria","Ribosoma"]],
+         respuestas:["A","A","A","A","A"]},
+        {tema:"Reinos vivos",icon:"fa-tree",resumen:"5 reinos: Monera, Protista, Fungi, Plantae y Animalia según su estructura y nutrición.",
+         preguntas:["¿Cuántos reinos hay?","¿Qué reino son las bacterias?","¿Qué reino hace fotosíntesis y tiene pared?","¿Los hongos son qué reino?","¿Amebas y paramecios son?"],
+         opciones:[["5","3","6","7"],["Monera","Protista","Fungi","Animalia"],["Plantae","Animalia","Fungi","Monera"],["Fungi","Plantae","Animalia","Protista"],["Protista","Monera","Fungi","Animalia"]],
+         respuestas:["A","A","A","A","A"]}
+    ],
+    '2': [
+        {tema:"Nutrición",icon:"fa-utensils",resumen:"Autótrofos (fotosíntesis) y heterótrofos. Cadenas y redes alimentarias.",
+         preguntas:["¿Quiénes hacen fotosíntesis?","¿Consumidores primarios son?","¿Hongos son?","¿Qué es una red trófica?","¿Animales liberan qué gas?"],
+         opciones:[["Autótrofos","Heterótrofos","Descomponedores","Parásitos"],["Herbívoros","Carnívoros","Omnívoros","Productores"],["Descomponedores","Productores","Consumidores","Parásitos"],["Varias cadenas conectadas","Una sola cadena","Solo productores","Solo consumidores"],["CO₂","O₂","N₂","H₂"]],
+         respuestas:["A","A","A","A","A"]},
+        {tema:"Ecosistemas",icon:"fa-globe-americas",resumen:"Factores bióticos y abióticos. Flujo de energía y ciclos de la materia.",
+         preguntas:["¿Factor biótico es?","¿Energía fluye de?","¿Ciclo del nitrógeno incluye?","¿Sucesión ecológica es?","¿Qué rompe el equilibrio?"],
+         opciones:[["Plantas y animales","Temperatura","Agua","Luz"],["Productores a consumidores","Consumidores a productores","Bidireccional","Cíclico"],["Bacterias nitrificantes","Fotosíntesis","Evaporación","Respiración"],["Cambio de especies con tiempo","Extinción","Migración","Reproducción"],["Contaminación","Lluvia","Fotosíntesis","Viento"]],
+         respuestas:["A","A","A","A","A"]}
+    ],
+    '3': [
+        {tema:"Genética",icon:"fa-dna",resumen:"Leyes de Mendel, ADN, alelos, genotipo y fenotipo.",
+         preguntas:["¿Padre de la genética?","¿Alelo dominante?","¿Aa x Aa da?","¿1° ley de Mendel?","¿Genotipo es?"],
+         opciones:[["Mendel","Darwin","Lamarck","Pasteur"],["Siempre se expresa","Solo en homocigoto","Nunca se expresa","No existe"],["3:1","1:1","9:3:3:1","4:0"],["Segregación","Distribución independiente","Mutación","Replicación"],["Combinación de alelos","Apariencia","Ambiente","Fenotipo"]],
+         respuestas:["A","A","A","A","A"]},
+        {tema:"Evolución",icon:"fa-fish",resumen:"Selección natural de Darwin, adaptaciones y evidencias evolutivas.",
+         preguntas:["¿Qué propone Darwin?","¿Adaptación es?","¿Estructuras homólogas?","¿Especiación alopátrica por?","¿Órganos vestigiales son?"],
+         opciones:[["Selección natural","Lamarckismo","Creacionismo","Mutación"],["Rasgo favorable heredable","Cambio repentino","Extinción","Mutación"],["Mismo origen, distinta función","Distinto origen, misma función","Igual todo","Ninguna"],["Barrera geográfica","Competencia","Mutación","Migración"],["Sin función","Fósiles","ADN","Huesos"]],
+         respuestas:["A","A","A","A","A"]}
+    ],
+    '4': [
+        {tema:"Fisiología humana",icon:"fa-heartbeat",resumen:"Sistemas digestivo, respiratorio, circulatorio y nervioso. Homeostasis.",
+         preguntas:["¿Digestión almidón inicia en?","¿Gas entra a alvéolos?","¿Corazón bombea?","¿Transporta oxígeno?","¿Enzima estómago proteínas?"],
+         opciones:[["Boca","Estómago","Intestino","Esófago"],["O₂","CO₂","N₂","H₂"],["Sangre","Aire","Bilis","Orina"],["Hemoglobina","Insulina","Glucosa","Adrenalina"],["Pepsina","Amilasa","Lipasa","Tripsina"]],
+         respuestas:["A","A","A","A","A"]},
+        {tema:"Salud y enfermedades",icon:"fa-virus",resumen:"Enfermedades infecciosas, sistema inmune y prevención.",
+         preguntas:["¿COVID-19 es causado por?","¿Células producen anticuerpos?","¿Qué previene enfermedades?","¿Pandemia es?","¿Diabetes es?"],
+         opciones:[["Virus","Bacteria","Hongo","Parásito"],["Linfocitos B","Eritrocitos","Neuronas","Plaquetas"],["Vacunas","Antibióticos","Solo higiene","Ninguna"],["Brote mundial","Enfermedad local","Solo gripe","Estacional"],["No transmisible","Transmisible","Contagiosa","Viral"]],
+         respuestas:["A","A","A","A","A"]}
+    ],
+    '5': [
+        {tema:"Ecología avanzada",icon:"fa-leaf",resumen:"Biodiversidad, contaminación, cambio climático y sostenibilidad.",
+         preguntas:["¿Huella ecológica es?","¿Efecto invernadero por?","¿Contaminante primario?","¿ODS son?","¿Deforestación es?"],
+         opciones:[["Área que necesitamos","Solo basura","Solo agua","Solo energía"],["Gases como CO₂","Ozono","Oxígeno","Nitrógeno"],["Emitido directamente","Derivado","Natural","Secundario"],["Objetivos Desarrollo Sostenible","Solo economía","Solo educación","Solo salud"],["Tala masiva","Plantar árboles","Reforestación","Conservación"]],
+         respuestas:["A","A","A","A","A"]},
+        {tema:"Gestión ambiental",icon:"fa-recycle",resumen:"3R, energías renovables y consumo responsable.",
+         preguntas:["¿3R son?","¿Energía renovable?","¿ANP es?","¿Reduce plástico?","¿Economía circular es?"],
+         opciones:[["Reducir, Reusar, Reciclar","Repetir, Reír, Relajarse","Comprar, Tirar, Comprar","Ninguna"],["Solar","Carbón","Nuclear","Petróleo"],["Área Natural Protegida","Zona industrial","Ciudad","Fábrica"],["Bolsas reutilizables","Más botellas","Solo reciclar","Comprar más"],["Reutilizar todo","Tirar y comprar nuevo","Solo papel","Ninguna"]],
+         respuestas:["A","A","A","A","A"]}
+    ]
+};
+
+let quizActual = {grado:"",idx:0,pregunta:0,aciertos:0};
+
+function mostrar(seccion){
+    const contenido = document.getElementById("contenido");
+    const temasRapidos = document.getElementById("temasRapidos");
+    temasRapidos.innerHTML = "";
+
+    if(seccion==="inicio"){
+        contenido.innerHTML = `<div class="card"><div class="card-body" style="text-align:center;"><h2>¡Bienvenido a BIOMANU 2025!</h2><p style="font-size:1.5em;">La guía creada por Emmanuel Vargas (17 años, 5° secundaria) para ayudarte a dominar Biología. ¡Tú puedes!</p></div></div>`;
+        return;
+    }
+
+    contenido.innerHTML = `<h2 style="text-align:center;color:var(--p);margin:40px 0;font-size:2.5em;">${seccion}° Año</h2><div class="cards">`;
+    datos[seccion].forEach((t,i)=>{
+        const nota = localStorage.getItem(`nota_${seccion}_${i}`)||"";
+        contenido.innerHTML += `
+            <div class="card">
+                <div class="card-header"><i class="fas ${t.icon}"></i> ${t.tema}</div>
+                <div class="card-body">
+                    <p class="resumen">${t.resumen}</p>
+                    <textarea id="nota_${seccion}_${i}" placeholder="Tus apuntes aquí...">${nota}</textarea>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="guardarNota('${seccion}',${i})">Guardar Nota</button>
+                        <button class="btn btn-secondary" onclick="iniciarQuiz('${seccion}',${i})">Iniciar Quiz</button>
+                    </div>
+                </div>
+            </div>`;
+        temasRapidos.innerHTML += `<button class="topic-btn" onclick="document.querySelectorAll('.card')[${i+1}].scrollIntoView({behavior:'smooth'})"><i class="fas ${t.icon}"></i>${t.tema}</button>`;
+    });
+    contenido.innerHTML += `</div>`;
+}
+
+function guardarNota(g,i){
+    const texto = document.getElementById(`nota_${g}_${i}`).value;
+    localStorage.setItem(`nota_${g}_${i}`,texto);
+    alert("¡Nota guardada! ¡Sigue así campeón!");
+}
+
+function iniciarQuiz(g,i){
+    quizActual = {grado:g,idx:i,pregunta:0,aciertos:0};
+    document.getElementById("quizTitulo").textContent = datos[g][i].tema;
+    mostrarPregunta();
+    document.getElementById("quizModal").style.display = "flex";
+}
+
+function mostrarPregunta(){
+    const q = datos[quizActual.grado][quizActual.idx];
+    document.getElementById("quizPregunta").innerHTML = `<p style="font-size:1.5em;"><strong>${quizActual.pregunta+1}/5</strong> ${q.preguntas[quizActual.pregunta]}</p>`;
+    let html = "";
+    q.opciones[quizActual.pregunta].forEach((op,j)=>{
+        html += `<button onclick="responder('${String.fromCharCode(65+j)}')">${op}</button>`;
+    });
+    document.getElementById("quizOpciones").innerHTML = html;
+    document.getElementById("quizResultado").textContent = "";
+}
+
+function responder(letra){
+    const correcta = datos[quizActual.grado][quizActual.idx].respuestas[quizActual.pregunta];
+    if(letra===correcta) quizActual.aciertos++;
+    quizActual.pregunta++;
+    if(quizActual.pregunta<5) mostrarPregunta();
+    else{
+        document.getElementById("quizPregunta").innerHTML = "<h2>¡Terminado!</h2>";
+        document.getElementById("quizOpciones").innerHTML = "";
+        document.getElementById("quizResultado").innerHTML = `¡${quizActual.aciertos}/5 correctas! ¡Eres increíble!`;
+    }
+}
+
+function cerrarQuiz(){ document.getElementById("quizModal").style.display="none"; }
+
+// BUSCADOR + NÚMEROS 1-5
+document.getElementById("buscador").addEventListener("input",function(){
+    const txt = this.value.trim();
+    if(/^[1-5]$/.test(txt)){ mostrar(txt); this.value=""; return; }
+    let encontrado=false;
+    for(let g in datos){
+        for(let t of datos[g]){
+            if(t.tema.toLowerCase().includes(txt.toLowerCase()) || t.resumen.toLowerCase().includes(txt.toLowerCase())){
+                mostrar(g); encontrado=true; break;
+            }
+        }
+        if(encontrado) break;
+    }
+    if(!encontrado && txt!==""){
+        document.getElementById("contenido").innerHTML = `<div class="card"><div class="card-body"><h3>No encontrado</h3><p>Prueba con otra palabra o escribe 1-5</p></div></div>`;
+    }
+});
+
+mostrar("inicio");
+</script>
+</body>
+</html>
